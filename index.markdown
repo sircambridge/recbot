@@ -44,9 +44,11 @@ Imagine this: you've been searching for a specific campsite for weeks, but it se
 
 ## Hold a site the moment it opens
 
-<a href="/images/hold-a-site.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/hold-a-site.png" ></a>
+<a href="/images/add-to-cart.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/add-to-cart.png" ></a>
 
-When a site opens up, press **Hold a site**. Recbot opens that site on recreation.gov in your browser with your dates already chosen. Press Add to Cart (recreation.gov asks you to sign in if you aren't already), and the site is held in your cart for 15 minutes while you pay. Recbot never sees your recreation.gov password.<br/>
+When a site opens up, press **Hold a site**, then **Add to Cart** next to the site you want. If you've signed in to your recreation.gov account in Recbot, the site goes straight into your recreation.gov cart and is held there for 15 minutes while you pay on recreation.gov. Your password stays on your PC (saved encrypted only if you tick Remember) and is only ever sent to recreation.gov.
+
+Not signed in? Add to Cart opens that site on recreation.gov in your browser with your dates already chosen, so you can add it to your cart there.<br/>
 
 No more checking the website multiple times a day, or missing out on your ideal campsite. Our automatic robot ensures that you never miss a chance to book that perfect campsite. Sign up now and never miss an opportunity to camp at your dream location.
 <!-- <a href="/images/024301.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/024301.png" ></a> -->
