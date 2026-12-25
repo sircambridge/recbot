@@ -6,7 +6,7 @@
 Questions? Bugs? <a href="https://discord.gg/upt6dW4RNM">Find us on Discord</a>
 
 <a href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot.dmg"><img src="images/bezlio-app-badges-macOS-version.png" width="150"></a>
-<a href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot.zip"><img src="images/bezlio-app-badges-windows-version.png" width="150"></a>
+<a href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot-Setup.exe"><img src="images/bezlio-app-badges-windows-version.png" width="150"></a>
 
 
 <!-- https://github.com/sircambridge/recbot/releases/download/1.0.0/RecBot.msix -->
@@ -18,29 +18,35 @@ Questions? Bugs? <a href="https://discord.gg/upt6dW4RNM">Find us on Discord</a>
 <!-- <h3 style="color:red;background:lightGrey">6/28/2023: IMPORTANT update. If you downloaded Recbot between 6/14 and 6/28, that version did not correctly send desktop notifications (discord notifications worked fine). please download the newest version of the app. I sincerely apologize. 😭 </h3> -->
 ##  Start by searching for campgrounds
   
-<a href="/images/133549.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/133549.png" ></a>
+<a href="/images/find-campgrounds.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/find-campgrounds.png" ></a>
 <!-- ![Image](/images/133549.png) -->
 
 Tired of endless searching and frustration trying to find available campsites on recreation.gov? Look no further! Our automatic robot scours recreation.gov in real-time and locates all available campsites, saving you time and stress. Are you dreaming of camping in Yosemite National Park, but struggling to snag one of the coveted campsites? We understand how frustrating it can be to plan a trip to one of the most beautiful national parks in the United States, only to find out that all the campsites are already booked. We got you!<br/>
 ##  select the dates you want to scan for. 
 <!-- ![Image](/images/180408.png) -->
-<a href="/images/180408.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/180408.png" ></a>
+<a href="/images/choose-dates.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/choose-dates.png" ></a>
 
 Our automatic robot not only finds available campsites, but also keeps an eye out for those highly sought after, always booked campsites. Don't give up on your dream camping trip just yet! Our robot constantly scans for cancellations and updates the availability information in real-time.<br/>
 ##  select the campsite types.
 
-<a href="/images/180423.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/180423.png" ></a>
+<a href="/images/camping-type.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/camping-type.png" ></a>
 <!-- ![Image](/images/180423.png) -->
 
 
 Imagine this: you've been searching for a specific campsite for weeks, but it seems to be booked solid. With our campsite finder, all you have to do is set up a notification for that specific campsite and sit back, relax. Our robot will immediately notify you as soon as a cancellation becomes available.<br/>
 ##  Create the task. Recbot will now scan the campgrounds every 60 seconds.
 <!-- ![Image](/images/132602.png) -->
-<a href="/images/132602.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/132602.png" ></a>
+<a href="/images/my-trips.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/my-trips.png" ></a>
 
 
 ## Get notified via Discord webhook, or Windows / Mac desktop notifications.
 ![Image](/images/024301.png)
+
+## Hold a site the moment it opens
+
+<a href="/images/hold-a-site.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/hold-a-site.png" ></a>
+
+When a site opens up, press **Hold a site**. Recbot opens that site on recreation.gov in your browser with your dates already chosen. Press Add to Cart (recreation.gov asks you to sign in if you aren't already), and the site is held in your cart for 15 minutes while you pay. Recbot never sees your recreation.gov password.<br/>
 
 No more checking the website multiple times a day, or missing out on your ideal campsite. Our automatic robot ensures that you never miss a chance to book that perfect campsite. Sign up now and never miss an opportunity to camp at your dream location.
 <!-- <a href="/images/024301.png"><img style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, 0.2));" src="/images/024301.png" ></a> -->
