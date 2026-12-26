@@ -7,6 +7,9 @@ Questions? Bugs? <a href="https://discord.gg/upt6dW4RNM">Find us on Discord</a>
 
 <a href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot.dmg"><img src="images/bezlio-app-badges-macOS-version.png" width="150"></a>
 <a href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot-Setup.exe"><img src="images/bezlio-app-badges-windows-version.png" width="150"></a>
+<a href="https://testflight.apple.com/join/wn7n0duc"><img src="images/app-badge-iphone.png" width="150" alt="Join the iPhone beta on TestFlight"></a>
+
+The iPhone version is a beta and installs through Apple's free TestFlight app. It checks about once a minute while it's open on your screen. In the background, iPhone only lets it check every few hours, so a spare phone left open and plugged in works best.
 
 
 <!-- https://github.com/sircambridge/recbot/releases/download/1.0.0/RecBot.msix -->
