@@ -1,0 +1,387 @@
+---
+layout: bare
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recbot: get a campsite when someone cancels</title>
+<meta name="description" content="A free app for Windows, Mac, iPhone and Android that watches recreation.gov and tells you when a campsite opens up.">
+<meta property="og:title" content="Recbot: get a campsite when someone cancels">
+<meta property="og:description" content="A free app that watches recreation.gov and tells you when a campsite opens up.">
+<meta property="og:image" content="https://recbot.site/images/find-campgrounds.png">
+<meta property="og:url" content="https://recbot.site/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/images/icon-64.png">
+<link rel="apple-touch-icon" href="/images/icon-256.png">
+<style>
+:root {
+  --ink: #10272f; --muted: #55686f; --line: #dbe4e6; --accent: #19647e; --accent2: #26809b;
+  --tint: #eef5f7; --range: #d3e7ed; --good: #0b6b45; --hit: #e4f5ec; --sun: #ffcf56;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.lede { color: var(--muted); font-size: 19px; max-width: 640px; margin-top: 14px; }
+.center { text-align: center; }
+.center .lede { margin-left: auto; margin-right: auto; }
+section { padding: 88px 0; }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.top nav { display: flex; gap: 24px; margin-left: auto; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; }
+.top nav a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; text-decoration: none; border-radius: 12px; padding: 12px 22px; font-size: 16px; border: 2px solid transparent; }
+.btn.small { padding: 8px 16px; font-size: 15px; border-radius: 10px; }
+.btn.solid { background: var(--accent); color: #fff; }
+.btn.solid:hover { background: #145369; }
+.btn.light { background: #fff; color: var(--accent); }
+.btn.light:hover { background: var(--tint); }
+.btn.ghost { border-color: var(--line); color: var(--ink); background: #fff; }
+.btn.ghost:hover { border-color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* Hero */
+.hero { background: linear-gradient(160deg, var(--accent) 0%, var(--accent2) 100%); color: #fff; padding: 72px 0 0; text-align: center; }
+.hero h1 { font-size: clamp(38px, 6.4vw, 68px); font-weight: 800; max-width: 820px; margin: 0 auto; }
+.hero h1 em { font-style: normal; color: var(--sun); }
+.hero .lede { color: #e3f0f4; margin: 20px auto 0; font-size: clamp(18px, 2.2vw, 21px); }
+.cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.cta .btn { padding: 15px 28px; font-size: 18px; }
+.also { margin-top: 16px; font-size: 15px; color: #e3f0f4; }
+.also a { color: #fff; font-weight: 600; }
+.art { position: relative; max-width: 900px; margin: 56px auto -150px; padding: 0 24px; }
+.window { border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px rgba(16,39,47,0.35); border: 1px solid rgba(16,39,47,0.15); background: #fff; }
+.art .phone { position: absolute; right: 0; bottom: -7%; width: 23%; }
+.phone { border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px rgba(16,39,47,0.3); }
+.after-hero { padding-top: 220px; }
+
+/* Facts */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fact { border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+.fact b { display: block; font-size: 19px; margin-bottom: 6px; }
+.fact p { color: var(--muted); font-size: 16px; }
+
+/* Steps */
+.steps { display: grid; gap: 72px; margin-top: 56px; }
+.step { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+.step:nth-child(even) .words { order: 2; }
+.num { width: 40px; height: 40px; border-radius: 50%; background: var(--range); color: var(--accent); font-weight: 800; display: grid; place-items: center; margin-bottom: 16px; }
+.step p { color: var(--muted); margin-top: 12px; }
+.step .window { box-shadow: 0 18px 44px rgba(16,39,47,0.16); border-color: var(--line); }
+
+/* Notification drawing */
+.notes { background: var(--tint); border-radius: 22px; padding: 32px; display: grid; gap: 14px; }
+.note { background: #fff; border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; box-shadow: 0 6px 18px rgba(16,39,47,0.08); text-align: left; }
+.note img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.note small { color: var(--muted); font-size: 13px; display: block; }
+.note b { display: block; font-size: 16px; line-height: 1.3; margin: 2px 0; }
+.note span { font-size: 15px; color: var(--muted); line-height: 1.4; display: block; }
+.note i { font-style: normal; color: var(--accent); font-weight: 600; font-size: 14px; display: block; margin-top: 8px; }
+
+/* Bands */
+.band { background: var(--tint); }
+.dark { background: var(--ink); color: #fff; }
+.dark .lede, .dark .step p { color: #b9c9cf; }
+.dark .eyebrow { color: var(--sun); }
+.dark .window { border-color: transparent; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+
+/* Phones */
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 56px; }
+.phones figure { margin: 0; }
+.phones figcaption { margin-top: 16px; text-align: center; font-weight: 600; font-size: 16px; }
+.phones figcaption small { display: block; color: var(--muted); font-weight: 400; font-size: 15px; margin-top: 2px; }
+
+/* How often */
+.often { margin: 64px auto 0; max-width: 760px; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.often h3 { padding: 22px 26px 6px; }
+.often table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.often th, .often td { text-align: left; padding: 13px 26px; border-top: 1px solid var(--line); font-weight: 400; }
+.often tr:first-child th, .often tr:first-child td { border-top: 0; }
+.often td { font-weight: 700; white-space: nowrap; }
+.often p { padding: 16px 26px 22px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+
+/* Downloads */
+.gets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+.get { border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; background: #fff; }
+.get.mine { border-color: var(--accent); box-shadow: 0 0 0 3px var(--range); }
+.get svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 14px; }
+.get p { color: var(--muted); font-size: 15px; margin: 8px 0 20px; flex: 1; }
+.get .btn { width: 100%; }
+
+/* Questions */
+.faq { max-width: 760px; margin: 40px auto 0; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 20px 36px 20px 0; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 26px; font-weight: 400; color: var(--accent); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); padding: 0 0 22px; }
+
+footer { background: var(--ink); color: #b9c9cf; padding: 48px 0; font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; justify-content: space-between; }
+footer a { color: #fff; }
+footer .brand { color: #fff; margin-bottom: 10px; }
+footer p { max-width: 520px; }
+
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; }
+  section { padding: 64px 0; }
+  .facts { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 1fr; gap: 28px; }
+  .step:nth-child(even) .words { order: 0; }
+  .steps { gap: 56px; }
+  .phones { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
+  .gets { grid-template-columns: repeat(2, 1fr); }
+  .art { margin-bottom: -90px; }
+  .after-hero { padding-top: 140px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  .hero { padding-top: 48px; }
+  .gets { grid-template-columns: 1fr; }
+  .art { margin-bottom: -50px; padding: 0 20px; }
+  .after-hero { padding-top: 96px; }
+  .phone { border-width: 4px; border-radius: 18px; }
+  .notes { padding: 20px; }
+  .often th, .often td, .often h3, .often p { padding-left: 18px; padding-right: 18px; }
+  .often td { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/images/icon-256.png" alt="" width="34" height="34">Recbot</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#hold">Hold a site</a>
+      <a href="#phone">Phone app</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn solid small" href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Get a campsite when someone <em>cancels</em></h1>
+    <p class="lede">The campground you want is booked solid, but people cancel. Recbot keeps checking recreation.gov for you and tells you when a site opens.</p>
+    <div class="cta">
+      <a class="btn light" id="cta" href="#download">Download Recbot, free</a>
+    </div>
+    <p class="also">For <a href="#download">Windows, Mac, iPhone and Android</a></p>
+  </div>
+  <div class="art">
+    <img class="window" src="/images/my-trips.png" width="1006" height="721" alt="Recbot on a computer, counting down to its next check of three Yosemite campgrounds">
+    <img class="phone" src="/images/phone-trips.png" width="720" height="1600" alt="Recbot on a phone, showing a campground with open sites">
+  </div>
+</div>
+
+<section class="after-hero">
+  <div class="wrap facts">
+    <div class="fact"><b>Checks every minute</b><p>For as long as Recbot is open, it looks at each of your campgrounds once a minute.</p></div>
+    <div class="fact"><b>Free</b><p>We made Recbot to level the playing field against paid robot booking services.</p></div>
+    <div class="fact"><b>You do the booking</b><p>Recbot takes you straight to the open site on recreation.gov. You book and pay there, as usual.</p></div>
+  </div>
+</section>
+
+<section id="how" style="padding-top: 8px">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">How it works</p>
+      <h2>Set it up once, then let it watch</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="words">
+          <div class="num">1</div>
+          <h3>Pick your campgrounds</h3>
+          <p>Search for a park or a campground and choose as many as you like. You can narrow the list to places that take RVs, or to the best rated.</p>
+        </div>
+        <img class="window" loading="lazy" src="/images/find-campgrounds.png" width="1006" height="721" alt="Searching for Yosemite National Park, with two campgrounds selected">
+      </div>
+      <div class="step">
+        <div class="words">
+          <div class="num">2</div>
+          <h3>Choose your dates and how you camp</h3>
+          <p>Pick your nights, then say what you're camping in: tent, RV, trailer, camper van and more. Recbot only tells you about sites that fit.</p>
+        </div>
+        <img class="window" loading="lazy" src="/images/choose-dates.png" width="1006" height="721" alt="Choosing the nights for a new trip">
+      </div>
+      <div class="step">
+        <div class="words">
+          <div class="num">3</div>
+          <h3>Get told when a site opens</h3>
+          <p>You get a notification on your computer or phone. On a computer, Recbot can also post to your own Discord channel, so you hear about it when you're away from your desk.</p>
+        </div>
+        <div class="notes" role="img" aria-label="Drawing of two Recbot notifications saying that campgrounds have open sites">
+          <div class="note">
+            <img src="/images/icon-256.png" alt="" width="40" height="40">
+            <div><small>Recbot · now</small><b>North Fruita Desert Campground is open</b><span>10 or more sites for Tue, Jan 12 to Thu, Jan 14, 2027. Sites can go quickly.</span><i>Open on recreation.gov</i></div>
+          </div>
+          <div class="note">
+            <img src="/images/icon-256.png" alt="" width="40" height="40">
+            <div><small>Recbot · 12 min ago</small><b>Mather Campground is open</b><span>2 sites for Fri, Jul 16 to Sun, Jul 18, 2027. Sites can go quickly.</span><i>Open on recreation.gov</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hold" class="dark">
+  <div class="wrap">
+    <div class="step">
+      <div class="words">
+        <p class="eyebrow">Hold a site</p>
+        <h2>From alert to cart in two taps</h2>
+        <p class="lede">Press Hold a site, then Add to Cart next to the site you want. It opens on recreation.gov with your dates already chosen. Once it's in your cart, recreation.gov holds it for 15 minutes while you pay.</p>
+        <p style="margin-top: 16px">On Windows you can also sign in to recreation.gov inside Recbot, and Add to Cart puts the site straight into your cart. Your password stays on your PC and is only ever sent to recreation.gov.</p>
+      </div>
+      <img class="window" loading="lazy" src="/images/add-to-cart.png" width="1006" height="721" alt="The Hold a site list, with an Add to Cart button for each open site">
+    </div>
+  </div>
+</section>
+
+<section id="phone" class="band">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Phone app</p>
+      <h2>Take it with you</h2>
+      <p class="lede">The same Recbot on iPhone and Android. The alert comes to the phone in your pocket.</p>
+    </div>
+    <div class="phones">
+      <figure><img class="phone" loading="lazy" src="/images/phone-home.png" width="720" height="1600" alt="Recbot's home screen, with a search box and popular parks"><figcaption>Search<small>A park or a campground</small></figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="/images/phone-search.png" width="720" height="1600" alt="Search results for Yosemite National Park, with two campgrounds selected"><figcaption>Pick<small>One campground or several</small></figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="/images/phone-trips.png" width="720" height="1600" alt="A trip showing a campground with open sites"><figcaption>Watch<small>See when a site opens</small></figcaption></figure>
+      <figure><img class="phone" loading="lazy" src="/images/phone-hold-a-site.png" width="720" height="1600" alt="The Hold a site list on a phone"><figcaption>Hold<small>Go straight to that site</small></figcaption></figure>
+    </div>
+
+    <div class="often">
+      <h3>How often Recbot checks</h3>
+      <table>
+        <tr><th>Open, on a computer or a phone</th><td>Every minute</td></tr>
+        <tr><th>Closed, on Android</th><td>About every 15 minutes</td></tr>
+        <tr><th>Closed, on iPhone</th><td>Every few hours</td></tr>
+        <tr><th>Closed, on a computer</th><td>Not at all</td></tr>
+      </table>
+      <p>When Recbot is closed, your phone decides how often it may check, and checks less often to save battery. A site can open and be gone in between. If you have a spare phone, plug it in and leave Recbot open on it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Download</p>
+      <h2>Get Recbot</h2>
+      <p class="lede">Free on all four. No account needed.</p>
+    </div>
+    <div class="gets">
+      <div class="get" data-os="windows">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>
+        <h3>Windows</h3>
+        <p>Run the downloaded file. Recbot keeps itself up to date.</p>
+        <a class="btn ghost" href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot-Setup.exe">Download</a>
+      </div>
+      <div class="get" data-os="mac">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2 19h20"/></svg>
+        <h3>Mac</h3>
+        <p>macOS 12 or later. Drag Recbot to Applications. macOS blocks it the first time: go to System Settings, Privacy &amp; Security, and click Open Anyway.</p>
+        <a class="btn ghost" href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot.dmg">Download</a>
+      </div>
+      <div class="get" data-os="iphone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.5 5.5h3"/></svg>
+        <h3>iPhone</h3>
+        <p>A beta. It installs through Apple's free TestFlight app.</p>
+        <a class="btn ghost" href="https://testflight.apple.com/join/wn7n0duc">Join the beta</a>
+      </div>
+      <div class="get" data-os="android">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg>
+        <h3>Android</h3>
+        <p>Android 7 or later. It isn't in the Play Store: open the downloaded file, and allow your browser to install apps if Android asks. To update, download it again.</p>
+        <a class="btn ghost" href="https://walgreensbot.s3.amazonaws.com/Recbot/Recbot.apk">Download</a>
+      </div>
+    </div>
+    <p class="center" style="color: var(--muted); font-size: 15px; margin-top: 24px">Have Android version 1.0.0? Please update: on Android 14 and later it doesn't check while it's closed.</p>
+  </div>
+</section>
+
+<section id="questions" class="band">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Does Recbot book the site for me?</summary><p>No. Recbot tells you a site is open and takes you to it on recreation.gov. You add it to your cart and pay there.</p></details>
+      <details><summary>How long until I get a site?</summary><p>It depends on the campground. At popular ones it can take days for someone to cancel, and the site can be gone again in minutes. Watching several campgrounds, or more dates, improves your chances.</p></details>
+      <details><summary>Does my computer have to stay on?</summary><p>Yes. Recbot only checks while it's open, so leave it running and keep the computer from going to sleep. The phone apps also check now and then while they're closed.</p></details>
+      <details><summary>Do I need a recreation.gov account?</summary><p>Not to watch for sites. You need one to book, as you would without Recbot.</p></details>
+      <details><summary>Is Recbot run by recreation.gov?</summary><p>No. Recbot is an independent app. Its data comes from recreation.gov and the Recreation Information Database.</p></details>
+      <details><summary>Something isn't working. Where do I ask?</summary><p><a href="https://discord.gg/upt6dW4RNM">Find us on Discord</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="/images/icon-256.png" alt="" width="34" height="34">Recbot</a>
+      <p>Data comes from the <a href="https://ridb.recreation.gov/landing">Recreation Information Database (RIDB)</a> and <a href="https://recreation.gov">recreation.gov</a>. Recbot is not run by recreation.gov.</p>
+    </div>
+    <p><a href="https://discord.gg/upt6dW4RNM">Questions or bugs? Find us on Discord</a><br>Built with <a href="https://flutter.dev/">Flutter</a></p>
+  </div>
+</footer>
+
+<script>
+// Offer this visitor's own version first.
+(function () {
+  var ua = navigator.userAgent, os = null;
+  if (/Android/.test(ua)) os = 'android';
+  else if (/iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) os = 'iphone';
+  else if (/Mac/.test(ua)) os = 'mac';
+  else if (/Win/.test(ua)) os = 'windows';
+  var card = os && document.querySelector('.get[data-os="' + os + '"]');
+  if (!card) return;
+  card.classList.add('mine');
+  var link = card.querySelector('a');
+  link.classList.remove('ghost');
+  link.classList.add('solid');
+  var name = card.querySelector('h3').textContent;
+  document.getElementById('cta').textContent = (os === 'iphone' ? 'Get the iPhone beta' : 'Get Recbot for ' + name) + ', free';
+})();
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EBB344BF18"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EBB344BF18');
+</script>
+</body>
+</html>
